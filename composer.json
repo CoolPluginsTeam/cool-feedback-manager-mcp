@@ -1,0 +1,23 @@
+{
+	"name": "coolplugins/cool-feedback-manager-mcp",
+	"description": "Read-only MCP server exposing Feedback Manager data via WordPress Abilities API and MCP Adapter.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4",
+		"automattic/jetpack-autoloader": "^5.0",
+		"wordpress/mcp-adapter": "^0.5.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"automattic/jetpack-autoloader": true,
+			"composer/installers": true
+		},
+		"sort-packages": true
+	},
+	"autoload": {
+		"psr-4": {
+			"CoolFeedbackManagerMCP\\": "includes/"
+		}
+	}
+}

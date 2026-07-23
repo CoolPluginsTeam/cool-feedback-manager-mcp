@@ -1,0 +1,120 @@
+/**
+ * Cool Feedback Manager MCP — admin styles.
+ */
+
+.cfmmcp-wrap {
+	max-width: 1100px;
+}
+
+.cfmmcp-lead {
+	color: #50575e;
+	font-size: 14px;
+}
+
+.cfmmcp-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 12px;
+	margin: 20px 0;
+}
+
+.cfmmcp-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 14px 16px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.cfmmcp-card__label {
+	display: block;
+	font-size: 12px;
+	color: #646970;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.cfmmcp-card__value {
+	font-size: 22px;
+	line-height: 1.2;
+}
+
+.cfmmcp-card__value--sm {
+	font-size: 14px;
+	font-weight: 600;
+	word-break: break-all;
+}
+
+.cfmmcp-card__value.is-ok {
+	color: #007017;
+}
+
+.cfmmcp-card__value.is-off {
+	color: #b32d2e;
+}
+
+.cfmmcp-panel {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 16px 20px;
+	margin: 16px 0;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.cfmmcp-panel h2,
+.cfmmcp-panel h3 {
+	margin-top: 0;
+}
+
+.cfmmcp-code {
+	background: #1d2327;
+	color: #f0f0f1;
+	padding: 12px 14px;
+	overflow: auto;
+	border-radius: 4px;
+	font-size: 12px;
+	line-height: 1.5;
+	max-height: 360px;
+}
+
+.cfmmcp-meta {
+	list-style: disc;
+	margin-left: 1.2em;
+}
+
+.cfmmcp-cat {
+	margin-top: 28px;
+	border-bottom: 1px solid #c3c4c7;
+	padding-bottom: 6px;
+}
+
+.cfmmcp-tool details {
+	margin: 8px 0;
+}
+
+.cfmmcp-copy-btn.is-copied {
+	background: #007017 !important;
+	border-color: #007017 !important;
+	color: #fff !important;
+}
+
+.cfmmcp-wrap .notice,
+.cfmmcp-wrap .updated,
+.cfmmcp-wrap .error,
+.cfmmcp-wrap .update-nag,
+body.toplevel_page_cfmmcp-dashboard .notice,
+body.toplevel_page_cfmmcp-dashboard .updated,
+body.toplevel_page_cfmmcp-dashboard .error,
+body[class*="cfmmcp-"] .notice,
+body[class*="cfmmcp-"] .updated,
+body[class*="cfmmcp-"] .error,
+body[class*="cfmmcp-"] .update-nag {
+	display: none !important;
+}
+
+.cfmmcp-token-panel code {
+	font-size: 13px;
+	word-break: break-all;
+}
