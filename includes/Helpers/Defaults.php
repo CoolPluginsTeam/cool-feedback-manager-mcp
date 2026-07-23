@@ -22,6 +22,7 @@ class Defaults {
 	public static function settings() {
 		return array(
 			'enabled'             => true,
+			'oauth_enabled'       => true,
 			'default_page_size'   => 20,
 			'max_page_size'       => 100,
 		);

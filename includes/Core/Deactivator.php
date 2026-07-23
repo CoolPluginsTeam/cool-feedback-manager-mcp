@@ -7,6 +7,8 @@
 
 namespace CoolFeedbackManagerMCP\Core;
 
+use CoolFeedbackManagerMCP\OAuth\HtaccessHelper;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -20,6 +22,7 @@ class Deactivator {
 	 * @return void
 	 */
 	public static function deactivate() {
+		HtaccessHelper::remove_auth_rules();
 		flush_rewrite_rules();
 	}
 }

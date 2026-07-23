@@ -61,6 +61,7 @@ class Settings {
 
 		return array(
 			'enabled'           => ! empty( $input['enabled'] ),
+			'oauth_enabled'     => ! empty( $input['oauth_enabled'] ),
 			'default_page_size' => max( 1, min( 100, absint( $input['default_page_size'] ?? $defaults['default_page_size'] ) ) ),
 			'max_page_size'     => max( 1, min( 500, absint( $input['max_page_size'] ?? $defaults['max_page_size'] ) ) ),
 		);
@@ -73,5 +74,14 @@ class Settings {
 	 */
 	public static function is_enabled() {
 		return (bool) self::get_value( 'enabled', true );
+	}
+
+	/**
+	 * Whether OAuth 2.1 is enabled for remote MCP clients (Claude web).
+	 *
+	 * @return bool
+	 */
+	public static function is_oauth_enabled() {
+		return self::is_enabled() && (bool) self::get_value( 'oauth_enabled', true );
 	}
 }

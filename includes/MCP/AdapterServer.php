@@ -72,7 +72,7 @@ class AdapterServer {
 	}
 
 	/**
-	 * Transport permission: WordPress Application Password / logged-in admin.
+	 * Transport permission: OAuth bearer token or logged-in admin.
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return bool

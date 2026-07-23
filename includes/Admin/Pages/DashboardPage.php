@@ -74,7 +74,7 @@ class DashboardPage {
 				</div>
 				<div class="cfmmcp-card">
 					<span class="cfmmcp-card__label"><?php esc_html_e( 'Auth', 'cool-feedback-manager-mcp' ); ?></span>
-					<strong class="cfmmcp-card__value cfmmcp-card__value--sm"><?php esc_html_e( 'Application Passwords', 'cool-feedback-manager-mcp' ); ?></strong>
+					<strong class="cfmmcp-card__value cfmmcp-card__value--sm"><?php echo Settings::is_oauth_enabled() ? esc_html__( 'OAuth + App Passwords', 'cool-feedback-manager-mcp' ) : esc_html__( 'Application Passwords', 'cool-feedback-manager-mcp' ); ?></strong>
 				</div>
 				<div class="cfmmcp-card">
 					<span class="cfmmcp-card__label"><?php esc_html_e( 'Plugin Version', 'cool-feedback-manager-mcp' ); ?></span>

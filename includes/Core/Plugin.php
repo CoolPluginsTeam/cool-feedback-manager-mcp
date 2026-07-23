@@ -11,6 +11,7 @@ use CoolFeedbackManagerMCP\Abilities\AbilityRegistrar;
 use CoolFeedbackManagerMCP\Admin\AdminMenu;
 use CoolFeedbackManagerMCP\MCP\AdapterServer;
 use CoolFeedbackManagerMCP\MCP\ToolRegistry;
+use CoolFeedbackManagerMCP\OAuth\OAuthServer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -48,6 +49,13 @@ class Plugin {
 	private $adapter_server;
 
 	/**
+	 * OAuth authorization server.
+	 *
+	 * @var OAuthServer
+	 */
+	private $oauth_server;
+
+	/**
 	 * Get singleton.
 	 *
 	 * @return Plugin
@@ -66,6 +74,7 @@ class Plugin {
 		$this->registry       = new ToolRegistry();
 		$this->abilities      = new AbilityRegistrar( $this->registry );
 		$this->adapter_server = new AdapterServer( $this->abilities );
+		$this->oauth_server   = new OAuthServer();
 	}
 
 	/**
@@ -78,6 +87,8 @@ class Plugin {
 
 		$this->register_tools();
 		$this->abilities->hooks();
+		$this->oauth_server->hooks();
+		$this->oauth_server->ensure_credentials();
 		$this->adapter_server->hooks();
 
 		if ( is_admin() ) {
@@ -133,5 +144,14 @@ class Plugin {
 	 */
 	public function get_adapter_server() {
 		return $this->adapter_server;
+	}
+
+	/**
+	 * Expose OAuth server helper.
+	 *
+	 * @return OAuthServer
+	 */
+	public function get_oauth_server() {
+		return $this->oauth_server;
 	}
 }

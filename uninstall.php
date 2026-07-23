@@ -12,7 +12,13 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 global $wpdb;
 
+require_once __DIR__ . '/includes/OAuth/HtaccessHelper.php';
+\CoolFeedbackManagerMCP\OAuth\HtaccessHelper::remove_auth_rules();
+
 delete_option( 'cfmmcp_settings' );
+delete_option( 'cfmmcp_oauth_signing_key' );
+delete_option( 'cfmmcp_oauth_static_client' );
+delete_option( 'cfmmcp_oauth_clients' );
 delete_option( 'cfmmcp_api_tokens' );
 delete_option( 'cfmmcp_stats' );
 delete_option( 'cfmmcp_db_version' );

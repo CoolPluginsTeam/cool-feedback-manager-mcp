@@ -12,6 +12,7 @@ use CoolFeedbackManagerMCP\Admin\Pages\ConnectionsPage;
 use CoolFeedbackManagerMCP\Admin\Pages\DashboardPage;
 use CoolFeedbackManagerMCP\Admin\Pages\SettingsPage;
 use CoolFeedbackManagerMCP\Admin\Pages\ToolsPage;
+use CoolFeedbackManagerMCP\Core\Plugin;
 use CoolFeedbackManagerMCP\MCP\ToolRegistry;
 
 defined( 'ABSPATH' ) || exit;
@@ -147,6 +148,14 @@ class AdminMenu {
 			check_admin_referer( 'cfmmcp_save_settings' );
 			$input = isset( $_POST['cfmmcp'] ) && is_array( $_POST['cfmmcp'] ) ? wp_unslash( $_POST['cfmmcp'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			\CoolFeedbackManagerMCP\Helpers\Settings::update( $input );
+		}
+
+		if ( isset( $_POST['cfmmcp_regenerate_oauth'] ) ) {
+			check_admin_referer( 'cfmmcp_regenerate_oauth' );
+			Plugin::instance()->get_oauth_server()->credentials()->regenerate_static_client();
+			Plugin::instance()->get_oauth_server()->store()->reset_dynamic_clients();
+			wp_safe_redirect( admin_url( 'admin.php?page=cfmmcp-connections&cfmmcp_oauth_regenerated=1' ) );
+			exit;
 		}
 	}
 

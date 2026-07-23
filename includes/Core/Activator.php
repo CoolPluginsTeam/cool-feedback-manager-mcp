@@ -8,6 +8,7 @@
 namespace CoolFeedbackManagerMCP\Core;
 
 use CoolFeedbackManagerMCP\Helpers\Defaults;
+use CoolFeedbackManagerMCP\OAuth\OAuthServer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +26,7 @@ class Activator {
 		if ( false === get_option( CFMMCP_OPTION_KEY ) ) {
 			add_option( CFMMCP_OPTION_KEY, Defaults::settings(), '', false );
 		}
+		( new OAuthServer() )->ensure_credentials();
 		flush_rewrite_rules();
 	}
 }
