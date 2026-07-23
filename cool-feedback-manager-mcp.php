@@ -3,7 +3,7 @@
  * Plugin Name:       Cool Feedback Manager MCP
  * Plugin URI:        https://coolplugins.net/cool-feedback-manager-mcp/
  * Description:       Read-only MCP server exposing Feedback Manager data to AI clients via WordPress Abilities API and MCP Adapter.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Cool Plugins
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Plugin constants.
  */
-define( 'CFMMCP_VERSION', '1.0.0' );
+define( 'CFMMCP_VERSION', '1.0.1' );
 define( 'CFMMCP_FILE', __FILE__ );
 define( 'CFMMCP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CFMMCP_URL', plugin_dir_url( __FILE__ ) );
